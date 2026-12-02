@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daybreak Hack — Build through the night, ship at dawn</title>
+  <meta name="description" content="Daybreak is a 12-hour overnight hackathon for 400 builders. Doors open at 18:00, demos at sunrise. (Concept page — fictional event.)">
+  <meta name="theme-color" content="#06051A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306051A'/%3E%3Cpath d='M6 22a10 10 0 0 1 20 0' fill='none' stroke='%23B9A8FF' stroke-width='2.5'/%3E%3Cpath d='M4 26h24' stroke='%234FD4FF' stroke-width='2.5'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- SVG symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M6 22a10 10 0 0 1 20 0"/><path d="M3 26h26"/><path d="M16 5v3M7.5 9.5l2 2M24.5 9.5l-2 2"/>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M12 5v14M5 12h14"/>
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1Z"/>
+      </symbol>
+      <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>
+      </symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+      </symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l1.9 5.6 5.6 1.9-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9Z"/><path d="M19 17v4M17 19h4"/>
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav" data-zone="night">
+    <a class="brand" href="#top" aria-label="Daybreak Hack, back to top">
+      <svg aria-hidden="true"><use href="#i-logo"/></svg>
+      Daybreak
+    </a>
+    <ul class="nav-links">
+      <li><a href="#tracks">Tracks</a></li>
+      <li><a href="#prizes">Prizes</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#judges">Judges</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="clock" id="clock" title="Event clock: scroll to sunrise" aria-hidden="true">
+      <svg viewBox="0 0 40 22">
+        <path class="arc" d="M4 20 A16 16 0 0 1 36 20"/>
+        <circle class="body" id="clock-body" cx="4" cy="20" r="3.2"/>
+      </svg>
+      <span id="clock-time">18:00</span>
+    </div>
+    <a class="btn btn-primary btn-sm magnet" href="#register">Register</a>
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+      <svg aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+  </header>
+  <nav class="nav-panel" id="nav-panel" data-zone="night" aria-label="Mobile">
+    <a href="#tracks">Tracks</a>
+    <a href="#prizes">Prizes</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#judges">Judges</a>
+    <a href="#faq">FAQ</a>
+    <a href="#register">Register your team</a>
+  </nav>
+
+  <main id="main">
+
+    <!-- 1. Hero -->
+    <section class="hero" id="top" data-zone="night">
+      <div class="sky" aria-hidden="true">
+        <div class="aurora" id="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+        <div class="stars"></div>
+        <div class="stars twinkle"></div>
+      </div>
+
+      <div class="container hero-inner" id="hero-inner">
+        <h1 class="h1">
+          <span class="w"><span class="w-i" style="--i:0">Build</span></span>
+          <span class="w"><span class="w-i" style="--i:1">through</span></span>
+          <span class="w"><span class="w-i" style="--i:2">the</span></span>
+          <span class="w"><span class="w-i" style="--i:3">night.</span></span>
+          <span class="w"><span class="w-i" style="--i:4">Ship</span></span>
+          <span class="w"><span class="w-i" style="--i:5">at</span></span>
+          <span class="w"><span class="w-i" style="--i:6"><span class="grad">dawn.</span></span></span>
+        </h1>
+        <div class="hero-stagger">
+          <p class="lead" style="--i:1">Daybreak is a 12-hour hackathon for 400 builders. Doors open at 18:00, code freezes at 05:30, and you demo what you made as the sun comes up.</p>
+        </div>
+        <div class="hero-actions hero-stagger">
+          <a class="btn btn-primary magnet" href="#register" style="--i:2">Register your team <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#tracks" style="--i:3">See the tracks</a>
+        </div>
+        <dl class="hero-meta hero-stagger">
+          <div style="--i:4"><dt>When</dt><dd>13 Mar, 18:00 → 06:00</dd></div>
+          <div style="--i:5"><dt>Where</dt><dd>Jakarta + online</dd></div>
+          <div style="--i:6"><dt>Teams</dt><dd>2–4 people, free entry</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2. Hook: landmark strip + stats -->
+    <section class="hook" data-zone="night" aria-label="Daybreak in numbers">
+      <div class="landmarks" id="landmarks" role="img" aria-label="Line drawings of Indonesian landmarks drifting past: Borobudur in Magelang, Monas in Jakarta, the Sura and Buaya monument in Surabaya, a candi bentar gate in Bali, the Ampera Bridge in Palembang, and a pinisi schooner in Makassar.">
+        <p class="lm-hint mono" aria-hidden="true">tap a landmark</p>
+      </div>
+
+      <div class="container">
+        <div class="stats">
+          <div class="stat reveal" style="--d:0"><span class="stat-num" data-count="12" data-suffix="h">12h</span><p>From doors open to demo. One night, no second day.</p></div>
+          <div class="stat reveal" style="--d:1"><span class="stat-num" data-count="400">400</span><p>Builders in the room and online.</p></div>
+          <div class="stat reveal" style="--d:2"><span class="stat-num" data-count="5">5</span><p>Tracks to choose from, plus a wildcard.</p></div>
+          <div class="stat reveal" style="--d:3"><span class="stat-num" data-count="50" data-prefix="$" data-suffix="k">$50k</span><p>Prize pool, split across winners and tracks.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Stages -->
+    <section class="stages-section" id="stages" data-zone="night">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span data-scramble>Six stages</span></p>
+          <h2 class="h2" data-rise>From sign-up to Demo Day in six stages.</h2>
+          <p class="lead reveal">Daybreak is open to students and working professionals. Every registration is reviewed, the best decks earn one of 30 places for the night, and the finals happen on Demo Day.</p>
+        </div>
+
+        <ol class="stages" id="stages-list">
+          <li class="stage reveal" style="--d:0; --c:var(--sky-3); --nc:var(--moon)" data-start="2027-01-06" data-end="2027-02-07">
+            <span class="stage-node mono" aria-hidden="true">01</span>
+            <p class="stage-date mono">6 Jan – 7 Feb</p>
+            <h3 class="stage-title">Registration</h3>
+            <p class="stage-text">Sign up solo or as a team of 2–4. Tell us your track and what you'd build.</p>
+            <span class="stage-status mono"></span>
+          </li>
+          <li class="stage reveal" style="--d:1; --c:var(--violet); --nc:var(--moon)" data-start="2027-02-08" data-end="2027-02-14">
+            <span class="stage-node mono" aria-hidden="true">02</span>
+            <p class="stage-date mono">8 – 14 Feb</p>
+            <h3 class="stage-title">Curation</h3>
+            <p class="stage-text">Curators review every registration and invite a shortlist to submit a deck. Solo entrants get matched into teams.</p>
+            <span class="stage-status mono"></span>
+          </li>
+          <li class="stage reveal" style="--d:2; --c:var(--blue); --nc:var(--moon)" data-start="2027-02-15" data-end="2027-02-28">
+            <span class="stage-node mono" aria-hidden="true">03</span>
+            <p class="stage-date mono">15 – 28 Feb</p>
+            <h3 class="stage-title">Deck submission</h3>
+            <p class="stage-text">Up to 8 slides: the problem, who it's for, your idea, and a plan for the night.</p>
+            <span class="stage-status mono"></span>
+          </li>
+          <li class="stage reveal" style="--d:3; --c:var(--sky-5); --nc:var(--ink)" data-start="2027-03-05" data-end="2027-03-05">
+            <span class="stage-node mono" aria-hidden="true">04</span>
+            <p class="stage-date mono">5 Mar</p>
+            <h3 class="stage-title">Top 30 announced</h3>
+            <p class="stage-text">Thirty teams are selected for the night, with a mix of student and professional teams.</p>
+            <span class="stage-status mono"></span>
+          </li>
+          <li class="stage stage-key reveal" style="--d:4; --c:var(--cyan); --nc:var(--ink)" data-start="2027-03-13" data-end="2027-03-14">
+            <span class="stage-node mono" aria-hidden="true">05</span>
+            <p class="stage-date mono">13 Mar · 18:00 → 06:00</p>
+            <h3 class="stage-title">Hackathon night</h3>
+            <p class="stage-text">Twelve hours to build it. <a class="link" href="#schedule">See the night's schedule</a>.</p>
+            <span class="stage-status mono"></span>
+          </li>
+          <li class="stage stage-key reveal" style="--d:5; --c:var(--moon); --nc:var(--ink)" data-start="2027-03-20" data-end="2027-03-20">
+            <span class="stage-node mono" aria-hidden="true">06</span>
+            <p class="stage-date mono">20 Mar</p>
+            <h3 class="stage-title">Demo Day</h3>
+            <p class="stage-text">All 30 teams pitch live. Winners and the <a class="link" href="#prizes">$50k in prizes</a> are announced on stage.</p>
+            <span class="stage-status mono"></span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Tracks -->
+    <section class="tracks" id="tracks" data-zone="night">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span data-scramble>Tracks</span></p>
+          <h2 class="h2" data-rise>Pick a problem worth losing sleep over.</h2>
+          <p class="lead reveal">Every team picks one track when they register. Mentors for each track stay up with you all night.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card spot t-a reveal" style="--d:0">
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-bot"/></svg></div>
+            <h3 class="h3">AI agents that do real work</h3>
+            <p>Build an agent that finishes a task end to end: booking, filing, triage, research. It's judged on whether it actually works at 06:00, not on the slide deck.</p>
+            <div class="terminal" aria-hidden="true">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <div id="typer" data-lines='[["prompt","$ "],["","agent.run(\"ship by 06:00\")"],["br"],["ok","✓ "],["","plan drafted · 14 steps"],["br"],["ok","✓ "],["","tests passing · 41/41"],["br"],["prompt","$ "],["","deploy --prod"]]'></div>
+            </div>
+            <p class="sr-only">Example terminal output: an agent runs, drafts a plan, passes tests and deploys.</p>
+          </article>
+
+          <article class="card spot t-b reveal" style="--d:1">
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-leaf"/></svg></div>
+            <h3 class="h3">Climate &amp; cities</h3>
+            <p>Tools for floods, heat, transit and air quality, built on open city data.</p>
+          </article>
+
+          <article class="card spot t-c reveal" style="--d:2">
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-wallet"/></svg></div>
+            <h3 class="h3">Money for everyone</h3>
+            <p>Payments, savings and credit for people who banks usually skip.</p>
+          </article>
+
+          <article class="card spot t-d reveal" style="--d:3">
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-heart"/></svg></div>
+            <h3 class="h3">Health &amp; care</h3>
+            <p>Help patients, carers and clinics: scheduling, reminders, access to care in more languages.</p>
+            <div class="track-tags"><span class="tag">clinics</span><span class="tag">accessibility</span><span class="tag">mental health</span></div>
+          </article>
+
+          <article class="card spot t-e reveal" style="--d:4">
+            <div class="card-icon"><svg aria-hidden="true"><use href="#i-spark"/></svg></div>
+            <h3 class="h3">Wildcard</h3>
+            <p>No brief. Build the strange, delightful thing you've been thinking about. If it makes the judges laugh, that counts.</p>
+            <div class="track-tags"><span class="tag">games</span><span class="tag">hardware</span><span class="tag">art</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Prizes -->
+    <section class="prizes" id="prizes" data-zone="night">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span data-scramble>Prizes</span></p>
+          <h2 class="h2" data-rise>$50,000 for the teams who ship.</h2>
+          <p class="lead reveal">A working demo is the only entry requirement for judging. Pitch decks are optional and won't win on their own.</p>
+        </div>
+
+        <div class="prize-grid">
+          <article class="card spot prize-main reveal" style="--d:0">
+            <div>
+              <span class="tag tag-dot">Grand prize</span>
+            </div>
+            <div>
+              <div class="prize-amount"><small>$</small>20,000</div>
+              <p style="margin-top:14px; max-width:40ch">For the best project across all tracks, plus six months of mentoring and a demo slot at the closing showcase.</p>
+            </div>
+          </article>
+
+          <div class="prize-side">
+            <article class="card spot reveal" style="--d:1">
+              <div class="prize-row"><h3 class="h3">Track winners</h3><strong>5 × $5k</strong></div>
+              <p style="margin-top:8px">One winner in each of the five tracks.</p>
+            </article>
+            <article class="card spot reveal" style="--d:2">
+              <div class="prize-row"><h3 class="h3">People's choice</h3><strong>$5k</strong></div>
+              <p style="margin-top:8px">Voted by everyone still awake at 06:00.</p>
+              <div class="perks"><span class="tag">cloud credits</span><span class="tag">hardware kits</span><span class="tag">breakfast</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Sunrise (the flip) -->
+    <section class="sunrise" id="sunrise" aria-labelledby="sunrise-title">
+      <div class="container" data-zone="night">
+        <div class="section-head">
+          <p class="eyebrow"><span data-scramble>05:30 · Code freeze</span></p>
+          <h2 class="h2" id="sunrise-title" data-rise>By sunrise, you'll have shipped something real.</h2>
+          <p class="lead reveal">Twelve hours is enough to build a working product, if you stop planning and start building at 19:30.</p>
+        </div>
+      </div>
+      <div class="sun-stage" aria-hidden="true">
+        <div class="sun-halo"></div>
+        <div class="sun" id="sun"></div>
+        <div class="horizon"></div>
+      </div>
+      <p class="sunrise-caption" aria-hidden="true">06:00 · first light</p>
+    </section>
+
+    <!-- 6. Schedule -->
+    <section class="schedule" id="schedule" data-zone="day">
+      <div class="container schedule-grid">
+        <div class="section-head">
+          <p class="eyebrow"><span data-scramble>Schedule</span></p>
+          <h2 class="h2" data-rise>One night, from doors to demos.</h2>
+          <p class="lead reveal">Food every few hours, mentors on rotation, and a quiet room if you need to rest for twenty minutes.</p>
+        </div>
+
+        <ol class="timeline" id="timeline">
+          <li class="reveal"><time>18:00</time><div><h3>Doors open</h3><p>Check in, find your table, meet the mentors.</p></div></li>
+          <li class="reveal"><time>19:00</time><div><h3>Kickoff &amp; track briefs</h3><p>Fifteen-minute brief for each track, then questions.</p></div></li>
+          <li class="reveal key"><time>19:30</time><div><h3>Hacking starts</h3><p>Teams are locked in. Start building.</p></div></li>
+          <li class="reveal"><time>22:00</time><div><h3>Mentor round one</h3><p>Check your scope with a mentor before it grows too big.</p></div></li>
+          <li class="reveal"><time>00:00</time><div><h3>Midnight noodles</h3><p>Hot food for everyone in the room. Online teams get delivery credit.</p></div></li>
+          <li class="reveal"><time>02:30</time><div><h3>Lightning demos</h3><p>Optional two-minute check-ins. Show what's working so far.</p></div></li>
+          <li class="reveal key"><time>05:30</time><div><h3>Code freeze</h3><p>Push your last commit. No new code after this.</p></div></li>
+          <li class="reveal key"><time>06:00</time><div><h3>Sunrise demos</h3><p>Three minutes per team, live, on the rooftop or the stream.</p></div></li>
+          <li class="reveal"><time>07:30</time><div><h3>Winners &amp; breakfast</h3><p>Prizes announced, then breakfast for everyone.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Judges -->
+    <section class="judges" id="judges" data-zone="day">
+      <div class="container">
+        <div class="judges-head">
+          <div class="section-head">
+            <p class="eyebrow"><span data-scramble>Judges · 06:00</span></p>
+            <h2 class="h2" data-rise>Six people who'll watch your demo at sunrise.</h2>
+            <p class="lead reveal">Each track has a lead judge who has shipped in that field. All six score every finalist on the same four criteria.</p>
+          </div>
+
+          <div class="criteria card reveal" style="--d:1">
+            <h3 class="criteria-title">How projects are scored</h3>
+            <ol class="criteria-list">
+              <li style="--w:.40"><div class="criteria-row"><span>It works, live</span><span class="mono">40%</span></div><span class="bar" aria-hidden="true"></span></li>
+              <li style="--w:.25"><div class="criteria-row"><span>Real-world impact</span><span class="mono">25%</span></div><span class="bar" aria-hidden="true"></span></li>
+              <li style="--w:.20"><div class="criteria-row"><span>Craft &amp; usability</span><span class="mono">20%</span></div><span class="bar" aria-hidden="true"></span></li>
+              <li style="--w:.15"><div class="criteria-row"><span>Three-minute story</span><span class="mono">15%</span></div><span class="bar" aria-hidden="true"></span></li>
+            </ol>
+          </div>
+        </div>
+
+        <ul class="judge-grid">
+          <li class="card spot judge reveal" style="--d:0; --a1:var(--sky-2); --a2:var(--violet)">
+            <span class="avatar" aria-hidden="true">ML</span>
+            <div>
+              <h3 class="judge-name">Mei Lin Tan</h3>
+              <p class="judge-role">Staff ML Engineer, Halcyon AI</p>
+            </div>
+            <span class="tag">AI agents · lead</span>
+          </li>
+          <li class="card spot judge reveal" style="--d:1; --a1:var(--sky-1); --a2:var(--blue-deep)">
+            <span class="avatar" aria-hidden="true">DO</span>
+            <div>
+              <h3 class="judge-name">Daniel Okafor</h3>
+              <p class="judge-role">Founder, Gridline Labs</p>
+            </div>
+            <span class="tag">Climate &amp; cities · lead</span>
+          </li>
+          <li class="card spot judge reveal" style="--d:2; --a1:var(--sky-3); --a2:var(--blue-deeper)">
+            <span class="avatar" aria-hidden="true">AP</span>
+            <div>
+              <h3 class="judge-name">Ayu Prameswari</h3>
+              <p class="judge-role">Head of Engineering, Lintas Pay</p>
+            </div>
+            <span class="tag">Money for everyone · lead</span>
+          </li>
+          <li class="card spot judge reveal" style="--d:3; --a1:var(--sky-2); --a2:var(--cyan-deep)">
+            <span class="avatar" aria-hidden="true">NR</span>
+            <div>
+              <h3 class="judge-name">Dr. Nadia Rahman</h3>
+              <p class="judge-role">Physician &amp; digital health advisor</p>
+            </div>
+            <span class="tag">Health &amp; care · lead</span>
+          </li>
+          <li class="card spot judge reveal" style="--d:4; --a1:var(--sky-0); --a2:var(--violet)">
+            <span class="avatar" aria-hidden="true">RH</span>
+            <div>
+              <h3 class="judge-name">Rizky Hidayat</h3>
+              <p class="judge-role">Product Designer, Kopi Studio</p>
+            </div>
+            <span class="tag">Wildcard · lead</span>
+          </li>
+          <li class="card spot judge reveal" style="--d:5; --a1:var(--sky-1); --a2:var(--sky-3)">
+            <span class="avatar" aria-hidden="true">TF</span>
+            <div>
+              <h3 class="judge-name">Tomás Ferreira</h3>
+              <p class="judge-role">Open-source maintainer</p>
+            </div>
+            <span class="tag">Grand prize panel</span>
+          </li>
+        </ul>
+        <p class="judges-note">Judges shown are fictional placeholders for this concept page.</p>
+      </div>
+    </section>
+
+    <!-- 8. Sponsors -->
+    <section class="sponsors" id="sponsors" data-zone="day">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span data-scramble>Sponsors</span></p>
+          <h2 class="h2" data-rise>The people keeping the lights on all night.</h2>
+          <p class="lead reveal">Sponsors fund the prizes, the food and the venue, and their engineers mentor teams through the night.</p>
+        </div>
+
+        <div class="tier reveal">
+          <p class="tier-label mono">Presenting sponsor</p>
+          <a class="sponsor sponsor-xl" href="#sponsors" aria-label="Lumen Cloud (fictional presenting sponsor)">
+            <span class="mark mark-lumen" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="16" cy="16" r="6"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4"/></svg>
+              lumen<b>cloud</b>
+            </span>
+            <span class="sponsor-blurb">Cloud credits for every team and a $20k grand prize.</span>
+          </a>
+        </div>
+
+        <div class="tier reveal" style="--d:1">
+          <p class="tier-label mono">Gold</p>
+          <ul class="sponsor-grid sponsor-grid-4">
+            <li><a class="sponsor" href="#sponsors" aria-label="Halcyon AI (fictional)"><span class="mark mark-halcyon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 20c4-8 18-8 22 0"/><path d="M9 25c3-4 11-4 14 0"/></svg>Halcyon</span></a></li>
+            <li><a class="sponsor" href="#sponsors" aria-label="Gridline Labs (fictional)"><span class="mark mark-grid" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="5" width="22" height="22" rx="3"/><path d="M5 16h22M16 5v22"/></svg>GRIDLINE</span></a></li>
+            <li><a class="sponsor" href="#sponsors" aria-label="Lintas Pay (fictional)"><span class="mark mark-lintas" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 22 14 10l5 7 7-9"/></svg>lintas<i>pay</i></span></a></li>
+            <li><a class="sponsor" href="#sponsors" aria-label="Kopi Studio (fictional)"><span class="mark mark-kopi" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 13h15v6a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7Z"/><path d="M22 15h2a3 3 0 0 1 0 6h-2M12 5v4M17 5v4"/></svg>kopi studio</span></a></li>
+          </ul>
+        </div>
+
+        <div class="tier reveal" style="--d:2">
+          <p class="tier-label mono">Community partners</p>
+          <ul class="sponsor-grid sponsor-grid-6">
+            <li><span class="sponsor sponsor-sm"><span class="mark mark-sm">Nightowl Collective</span></span></li>
+            <li><span class="sponsor sponsor-sm"><span class="mark mark-sm mono">kampus_kode</span></span></li>
+            <li><span class="sponsor sponsor-sm"><span class="mark mark-sm">Open Bench</span></span></li>
+            <li><span class="sponsor sponsor-sm"><span class="mark mark-sm">STACKHOUSE</span></span></li>
+            <li><span class="sponsor sponsor-sm"><span class="mark mark-sm">Pixel Pantry</span></span></li>
+            <li><span class="sponsor sponsor-sm"><span class="mark mark-sm mono">ferro/hw</span></span></li>
+          </ul>
+        </div>
+
+        <div class="sponsor-cta card spot reveal">
+          <div>
+            <h3 class="h3">Sponsor Daybreak 2027</h3>
+            <p>Meet 30 shortlisted teams of students and professionals, set a track challenge, and put your mentors in the room for the night.</p>
+          </div>
+          <a class="btn btn-primary magnet" href="#sponsors">Get the sponsor deck <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <p class="judges-note">Sponsors shown are fictional placeholders for this concept page.</p>
+      </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section class="faq" id="faq" data-zone="day">
+      <div class="container faq-grid">
+        <div class="section-head">
+          <p class="eyebrow"><span data-scramble>FAQ</span></p>
+          <h2 class="h2" data-rise>Questions before you commit a night.</h2>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>Who can join?<span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+            <p class="answer">Anyone 18 or older: students, professionals, designers, first-time hackers. About a third of past teams included someone who had never been to a hackathon.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need a team or an idea?<span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+            <p class="answer">No. Register solo and we'll match you at 18:30 based on skills and the track you picked. Ideas can come from the track briefs.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How much does it cost?<span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+            <p class="answer">Nothing. Entry, food, drinks and breakfast are free for every registered participant.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I use code I wrote before the event?<span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+            <p class="answer">Open-source libraries and APIs are fine. The project itself must start after 19:30, and judges may look at your commit history.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Will I be able to sleep?<span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+            <p class="answer">There's a quiet room with beanbags and dimmed lights. Most teams take turns resting for 20–30 minutes around 03:00.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What should I bring?<span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+            <p class="answer">A laptop, charger, ID and a warm layer for the 06:00 rooftop demos. We'll have power strips, Wi-Fi and coffee.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CTA -->
+    <section class="cta" id="register" data-zone="day">
+      <div class="container">
+        <div class="cta-card reveal">
+          <p class="eyebrow" style="justify-content:center"><span data-scramble>Registration closes 28 Feb 2027</span></p>
+          <h2 class="h2" data-rise>Spend one night building. Leave with something you shipped.</h2>
+          <p class="lead">400 spots, free entry. Register solo or as a team of 2–4.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary magnet" href="#register">Register your team <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="#register">Volunteer as a mentor</a>
+          </div>
+          <p class="cta-note">Registration links are placeholders on this concept page.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. Footer -->
+  <footer class="footer" data-zone="day">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="#top" aria-label="Daybreak Hack, back to top">
+          <svg aria-hidden="true"><use href="#i-logo"/></svg>
+          Daybreak
+        </a>
+        <ul class="footer-links">
+          <li><a class="link" href="#tracks">Tracks</a></li>
+          <li><a class="link" href="#prizes">Prizes</a></li>
+          <li><a class="link" href="#schedule">Schedule</a></li>
+          <li><a class="link" href="#judges">Judges</a></li>
+          <li><a class="link" href="#sponsors">Sponsors</a></li>
+          <li><a class="link" href="#faq">FAQ</a></li>
+          <li><a class="link" href="#top">Back to midnight</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>Concept page. Daybreak Hack is a fictional event; names, dates and prizes are placeholders.</p>
+        <span class="made-it" id="made-it"><svg aria-hidden="true"><use href="#i-sun"/></svg>06:00. You made it to sunrise.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+  <script type="module" src="landmarks.js"></script>
+</body>
+</html>
